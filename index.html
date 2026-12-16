@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Plan a smarter Dubai trip with attraction guides, budget travel tips, hotel advice, itineraries and practical travel information from Dubai Insider.">
+  <meta name="theme-color" content="#f7f6f2">
+  <title>Dubai Insider | Discover Dubai. Travel Smarter.</title>
+  <style>
+    :root {
+      --ink:#17211e; --muted:#69736d; --paper:#f7f6f2; --white:#fff;
+      --sand:#e9e4d8; --green:#365c4b; --line:#e5e3dc; --max:1160px;
+      --shadow:0 18px 55px rgba(23,33,30,.09);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    button,input{font:inherit}
+    img{display:block;max-width:100%}
+    .wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+    .topline{height:4px;background:var(--green)}
+    header{position:sticky;top:0;z-index:10;background:rgba(247,246,242,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{font-size:1.12rem;font-weight:850;letter-spacing:.13em;white-space:nowrap}
+    .brand span{color:var(--green)}
+    .navlinks{display:flex;align-items:center;gap:26px;font-size:.9rem;color:#48534d}
+    .navlinks a:hover{color:var(--green)}
+    .nav-cta,.button{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;background:var(--green);color:white;padding:12px 19px;font-weight:700;cursor:pointer}
+    .menu{display:none;background:none;border:1px solid var(--line);border-radius:10px;padding:8px 12px;color:var(--ink)}
+    .hero{padding:62px 0 52px}
+    .hero-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:52px;align-items:center}
+    .eyebrow{font-size:.75rem;letter-spacing:.17em;text-transform:uppercase;font-weight:800;color:var(--green)}
+    h1{font-size:clamp(3rem,6.2vw,5.6rem);line-height:.99;letter-spacing:-.065em;margin:18px 0 22px;max-width:650px}
+    .hero-copy{font-size:1.08rem;color:var(--muted);max-width:490px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+    .button.secondary{background:transparent;color:var(--ink);border:1px solid #c9cec7}
+    .hero-image{height:510px;border-radius:24px;overflow:hidden;position:relative;background:#d9d6cd;box-shadow:var(--shadow)}
+    .hero-image img{width:100%;height:100%;object-fit:cover}
+    .image-label{position:absolute;left:20px;bottom:20px;padding:11px 15px;border-radius:14px;background:rgba(255,255,255,.91);font-size:.82rem;font-weight:700}
+    .trustline{display:flex;gap:25px;flex-wrap:wrap;margin-top:35px;color:var(--muted);font-size:.82rem}
+    .trustline span:before{content:"✓";color:var(--green);font-weight:900;margin-right:8px}
+    section{padding:74px 0}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}
+    h2{font-size:clamp(2rem,4vw,3.1rem);letter-spacing:-.05em;line-height:1.05;margin:10px 0}
+    .section-head p{max-width:480px;color:var(--muted);margin:0}
+    .category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+    .category{background:var(--white);border:1px solid var(--line);padding:22px;border-radius:17px;min-height:165px;transition:.2s}
+    .category:hover,.article:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+    .category .icon{font-size:1.55rem}
+    .category h3{font-size:1.05rem;margin:16px 0 5px}
+    .category p{font-size:.87rem;color:var(--muted);margin:0}
+    .soft{background:#eeece5}
+    .searchbar{display:flex;gap:10px;max-width:560px;margin:24px 0 30px}
+    .searchbar input{width:100%;padding:14px 17px;border:1px solid #d8d8d0;border-radius:12px;background:white;outline:none}
+    .searchbar input:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(54,92,75,.1)}
+    .article-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .article{background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.2s}
+    .article img{height:205px;width:100%;object-fit:cover;background:var(--sand)}
+    .article-body{padding:20px}
+    .tag{font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:var(--green);font-weight:850}
+    .article h3{font-size:1.2rem;line-height:1.25;margin:9px 0}
+    .article p{font-size:.9rem;color:var(--muted);margin:0 0 15px}
+    .read{font-size:.87rem;font-weight:800;color:var(--green)}
+    .empty{display:none;color:var(--muted);padding:22px 0}
+    .feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+    .feature-photo{height:390px;border-radius:22px;overflow:hidden}
+    .feature-photo img{width:100%;height:100%;object-fit:cover}
+    .feature-list{padding:0;list-style:none;margin:22px 0}
+    .feature-list li{padding:11px 0;border-bottom:1px solid var(--line);color:#4d5852}
+    .feature-list li:before{content:"↗";color:var(--green);font-weight:900;margin-right:12px}
+    .compare{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:25px}
+    .compare-card{background:white;border:1px solid var(--line);padding:24px;border-radius:17px}
+    .compare-card h3{margin:0 0 8px}
+    .compare-card p{color:var(--muted);margin:0}
+    .note{font-size:.82rem;color:var(--muted);margin-top:16px}
+    .newsletter{background:var(--green);color:white;border-radius:24px;padding:42px;display:flex;justify-content:space-between;align-items:center;gap:25px}
+    .newsletter h2{margin:0 0 9px;font-size:2.25rem}
+    .newsletter p{margin:0;color:#e1e9e3}
+    .newsletter a{background:white;color:var(--green);padding:13px 18px;border-radius:999px;font-weight:800;white-space:nowrap}
+    footer{padding:48px 0 30px}
+    .footer-grid{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:30px}
+    .footer-links{display:flex;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:.88rem}
+    .copyright{color:var(--muted);font-size:.8rem;padding-top:20px}
+    .disclaimer{font-size:.78rem;color:var(--muted);max-width:720px;margin-top:12px}
+    @media(max-width:850px){
+      .hero-grid{grid-template-columns:1fr;gap:30px}.hero-image{height:390px}
+      .category-grid{grid-template-columns:repeat(2,1fr)}
+      .article-grid{grid-template-columns:repeat(2,1fr)}
+      .navlinks{display:none;position:absolute;left:20px;right:20px;top:68px;padding:18px;background:white;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);flex-direction:column;align-items:flex-start}
+      .navlinks.open{display:flex}.menu{display:block}.nav-cta{display:none}
+    }
+    @media(max-width:600px){
+      .wrap{width:min(100% - 28px,var(--max))}.nav{height:66px}
+      .hero{padding:40px 0}.hero-image{height:300px}
+      section{padding:54px 0}.section-head{display:block}
+      .category-grid,.article-grid,.feature-grid,.compare{grid-template-columns:1fr}
+      .feature-photo{height:280px}.newsletter{padding:28px;display:block}
+      .newsletter a{display:inline-flex;margin-top:20px}
+      h1{font-size:3.35rem}
+    }
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#home">DUBAI <span>INSIDER</span></a>
+      <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+        <a href="#discover">Discover</a><a href="#guides">Travel guides</a><a href="#budget">On a budget</a><a href="#compare">Compare</a><a href="#about">About</a>
+      </nav>
+      <a class="nav-cta" href="#guides">Explore guides ↗</a>
+      <button class="menu" id="menuBtn" aria-label="Open navigation" aria-expanded="false">Menu ☰</button>
+    </div>
+  </header>
+
+  <main id="home">
+    <div class="wrap hero">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Your smarter Dubai travel companion</div>
+          <h1>See more.<br>Spend wiser.</h1>
+          <p class="hero-copy">A practical, inspiring guide to Dubai — from iconic sights and memorable experiences to smarter ways to plan your stay.</p>
+          <div class="hero-actions">
+            <a class="button" href="#discover">Explore Dubai <span aria-hidden="true">&nbsp;↗</span></a>
+            <a class="button secondary" href="#budget">Plan on a budget</a>
+          </div>
+          <div class="trustline"><span>Ideas for every budget</span><span>Practical travel guides</span><span>Made for curious travellers</span></div>
+        </div>
+        <div class="hero-image">
+          <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1400&q=85" alt="Dubai skyline with the Burj Khalifa" fetchpriority="high">
+          <div class="image-label">DUBAI, UNITED ARAB EMIRATES</div>
+        </div>
+      </div>
+    </div>
+
+    <section id="discover">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">Find your kind of Dubai</div><h2>Start exploring</h2></div>
+          <p>Whether it is your first visit or your fifth, start with the experiences that matter most to you.</p>
+        </div>
+        <div class="category-grid">
+          <a class="category" href="#guides"><div class="icon">🏙️</div><h3>Iconic attractions</h3><p>Landmarks, architecture and city views.</p></a>
+          <a class="category" href="#guides"><div class="icon">🏖️</div><h3>Beaches & outdoors</h3><p>Coastlines, parks and open-air escapes.</p></a>
+          <a class="category" href="#guides"><div class="icon">🍽️</div><h3>Food & culture</h3><p>Local flavours, markets and neighbourhoods.</p></a>
+          <a class="category" href="#budget"><div class="icon">💡</div><h3>Smart travel</h3><p>Plan costs, transport and your time.</p></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="soft" id="guides">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">The insider edit</div><h2>Travel guides worth saving</h2></div>
+          <p>Use the search to find a topic. These starter guides are a roadmap for the full editorial library.</p>
+        </div>
+        <div class="searchbar">
+          <input id="guideSearch" type="search" placeholder="Search guides, hotels, budget tips..." aria-label="Search travel guides">
+        </div>
+        <div class="article-grid" id="articleGrid">
+          <article class="article" data-search="things to do attractions first visit sightseeing">
+            <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80" alt="Dubai skyline" loading="lazy">
+            <div class="article-body"><div class="tag">Things to do</div><h3>Best things to do in Dubai</h3><p>Build a shortlist of landmarks, neighbourhoods, experiences and memorable day trips.</p><a class="read" href="#starter-note">Explore the guide →</a></div>
+          </article>
+          <article class="article" data-search="cheap affordable budget hotels accommodation stay">
+            <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80" alt="Hotel swimming pool" loading="lazy">
+            <div class="article-body"><div class="tag">Where to stay</div><h3>How to find affordable hotels</h3><p>Compare locations, transport access, fees and cancellation terms before booking.</p><a class="read" href="#starter-note">Explore the guide →</a></div>
+          </article>
+          <article class="article" data-search="budget cheap affordable costs money transport food">
+            <img src="https://images.unsplash.com/photo-1512632578888-169bbbc64f33?auto=format&fit=crop&w=900&q=80" alt="Dubai creek and traditional boats" loading="lazy">
+            <div class="article-body"><div class="tag">Travel smarter</div><h3>Dubai on a budget</h3><p>Make room in your budget for experiences by planning meals, transport and activities.</p><a class="read" href="#budget">Explore the guide →</a></div>
+          </article>
+          <article class="article" data-search="abu dhabi comparison day trip city">
+            <img src="https://images.unsplash.com/photo-1518684079-3c830dce0d9c?auto=format&fit=crop&w=900&q=80" alt="United Arab Emirates city architecture" loading="lazy">
+            <div class="article-body"><div class="tag">City comparison</div><h3>Dubai vs Abu Dhabi</h3><p>Understand the different city experiences and decide how to divide your trip.</p><a class="read" href="#compare">Explore the guide →</a></div>
+          </article>
+          <article class="article" data-search="itinerary five 5 days trip planning">
+            <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=900&q=80" alt="Scenic travel destination" loading="lazy">
+            <div class="article-body"><div class="tag">Itineraries</div><h3>A first-timer's Dubai itinerary</h3><p>Organise your days by area, opening times, travel time and the pace you enjoy.</p><a class="read" href="#starter-note">Explore the guide →</a></div>
+          </article>
+          <article class="article" data-search="best time weather season when visit">
+            <img src="https://images.unsplash.com/photo-1518684079-3c830dce0d9c?auto=format&fit=crop&w=900&q=80" alt="Dubai city skyline" loading="lazy">
+            <div class="article-body"><div class="tag">Before you go</div><h3>When should you visit Dubai?</h3><p>Check seasonal weather, event calendars and current conditions before choosing dates.</p><a class="read" href="#starter-note">Explore the guide →</a></div>
+          </article>
+        </div>
+        <p class="empty" id="emptyState">No guides match that search. Try another word.</p>
+      </div>
+    </section>
+
+    <section id="budget">
+      <div class="wrap feature-grid">
+        <div class="feature-photo"><img src="https://images.unsplash.com/photo-1512632578888-169bbbc64f33?auto=format&fit=crop&w=1100&q=85" alt="Traditional Dubai creek scene" loading="lazy"></div>
+        <div>
+          <div class="eyebrow">More experience, less guesswork</div>
+          <h2>Dubai can fit more than one kind of budget.</h2>
+          <p class="hero-copy">A great trip is not only about the price of a hotel. Think about where you stay, how you get around, what you eat and which experiences matter most.</p>
+          <ul class="feature-list">
+            <li>Compare the full cost of a stay, not just the nightly rate.</li>
+            <li>Group nearby attractions to reduce unnecessary travel.</li>
+            <li>Check official transport fares and attraction prices before you go.</li>
+            <li>Leave room for taxes, fees and unexpected expenses.</li>
+          </ul>
+          <a class="button" href="#starter-note">Read budget planning notes ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="soft" id="compare">
+      <div class="wrap">
+        <div class="eyebrow">Two cities, different experiences</div>
+        <h2>Dubai vs Abu Dhabi</h2>
+        <p class="hero-copy">Both are in the United Arab Emirates, but they offer different ways to experience the country. Your best choice depends on your interests, trip length and transport plans.</p>
+        <div class="compare">
+          <div class="compare-card"><h3>Dubai</h3><p>A large, internationally known destination with prominent modern landmarks, shopping, beaches, dining and entertainment.</p></div>
+          <div class="compare-card"><h3>Abu Dhabi</h3><p>The UAE's capital, known for cultural landmarks, museums, waterfront areas and major attractions.</p></div>
+        </div>
+        <p class="note">This is an introductory overview, not a live price comparison. Check current attraction schedules, transport options and entry requirements before travelling.</p>
+      </div>
+    </section>
+
+    <section id="starter-note">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">A useful reminder</div><h2>Plan with up-to-date information</h2></div>
+          <p>Travel details change. Use official sources for bookings, entry rules, opening hours and prices.</p>
+        </div>
+        <div class="category-grid">
+          <div class="category"><div class="icon">🛂</div><h3>Entry requirements</h3><p>Check the UAE government or your airline for rules that apply to your passport.</p></div>
+          <div class="category"><div class="icon">🚇</div><h3>Getting around</h3><p>Check current routes, service updates and fares with official transport providers.</p></div>
+          <div class="category"><div class="icon">🎟️</div><h3>Tickets & timings</h3><p>Confirm prices and availability directly with each attraction before visiting.</p></div>
+          <div class="category"><div class="icon">🧾</div><h3>Booking carefully</h3><p>Review total costs, cancellation rules, location and recent guest feedback.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="newsletter">
+          <div><div class="eyebrow" style="color:#dce8df">Your next trip starts here</div><h2>Get to know Dubai.</h2><p>Explore the guides, compare your options and plan a trip that feels right for you.</p></div>
+          <a href="#guides">Browse travel guides ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div><a class="brand" href="#home">DUBAI <span>INSIDER</span></a><p class="disclaimer">An independent travel-guide website. We are not a government or tourism authority. Information is for general planning; verify important details with official providers.</p></div>
+        <div class="footer-links"><a href="#discover">Discover</a><a href="#guides">Guides</a><a href="#budget">Budget travel</a><a href="#compare">City comparison</a><a href="#about">About</a></div>
+      </div>
+      <div class="copyright">© <span id="year"></span> Dubai Insider. All rights reserved.</div>
+    </div>
+  </footer>
+  <script>
+    const search = document.getElementById('guideSearch');
+    const cards = [...document.querySelectorAll('.article')];
+    const empty = document.getElementById('emptyState');
+    search.addEventListener('input', () => {
+      const term = search.value.trim().toLowerCase();
+      let visible = 0;
+      cards.forEach(card => {
+        const match = (card.dataset.search + ' ' + card.innerText).toLowerCase().includes(term);
+        card.style.display = match ? '' : 'none';
+        if (match) visible++;
+      });
+      empty.style.display = visible ? 'none' : 'block';
+    });
+    const menuBtn = document.getElementById('menuBtn');
+    const navlinks = document.getElementById('navlinks');
+    menuBtn.addEventListener('click', () => {
+      const opened = navlinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(opened));
+    });
+    navlinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navlinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
